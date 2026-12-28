@@ -1,0 +1,11 @@
+PÁGINA ROMÁNTICA PARA NAYELY
+
+Incluye:
+- Portada: "Una sorpresa para ti, Nayely ❤️"
+- Las tres fotografías enviadas
+- Enlace para escuchar "Quédate" de Manuel Medrano en YouTube
+- Carta interactiva: "Tú, mi pensamiento favorito"
+- Animación de pétalos
+
+Para probar: abre index.html en un navegador manteniendo la carpeta fotos junto al archivo.
+Para publicar y editar: crea tu cuenta privada en https://vercel.com/ y despliega esta carpeta como proyecto estático. No compartas el acceso a tu cuenta; a Nayely solo le enviarás el enlace público de la página.
