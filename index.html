@@ -88,6 +88,31 @@ footer{padding:20px 0 55px;color:#d8a5b8;font:12px Arial,sans-serif}
   margin-top: 18px;
   font-size: 17px;
 }
+  .mensaje-final {
+  animation: aparecer 2s ease forwards;
+  line-height: 1.7;
+}
+
+.mensaje-final h2 {
+  color: #ffe4ed;
+  margin-bottom: 15px;
+}
+
+.mensaje-final h3 {
+  color: #ffd1df;
+  margin-top: 20px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
 
 <div class="contador">
@@ -114,11 +139,36 @@ function actualizarContador() {
   const diferencia = fechaNuevoAnio - ahora;
 
   if (diferencia <= 0) {
-    document.getElementById("reloj-anio").style.display = "none";
-    document.getElementById("mensaje-anio").innerHTML =
-      "¡Feliz Año Nuevo, mi amor! ❤️ Que este año nos regale muchos momentos juntos. 💗";
-    return;
-  }
+  document.getElementById("reloj-anio").style.display = "none";
+
+  const mensaje = document.getElementById("mensaje-anio");
+
+  mensaje.innerHTML = `
+    <div class="mensaje-final">
+      <h2>¡Feliz Año Nuevo, mi amor! ❤️🥹</h2>
+
+      <p>
+        Que este nuevo año nos regale muchísimos momentos juntos,
+        más abrazos, besos y razones para seguir eligiéndonos cada día.
+        Que nos vaya bonito en nuestros estudios, que cumplamos nuestras
+        metas y que nunca nos falten las ganas de salir adelante y
+        apoyarnos mutuamente.
+      </p>
+
+      <p>
+        Deseo que todos tus sueños se vayan haciendo realidad,
+        porque mereces cosas maravillosas. Y ojalá este año me permita
+        seguir siendo quien te robe sonrisas, te llene de besitos
+        y te recuerde lo mucho que me encantas. 😘❤️
+      </p>
+
+      <h3>Por un año lleno de amor, éxitos y nuevas aventuras juntos, Te Amo. 💗</h3>
+    </div>
+  `;
+
+  mensaje.classList.add("mostrar-mensaje");
+  return;
+}
 
   document.getElementById("dias").textContent =
     Math.floor(diferencia / 86400000).toString().padStart(2, "0");
