@@ -133,39 +133,45 @@ footer{padding:20px 0 55px;color:#d8a5b8;font:12px Arial,sans-serif}
 
 <script>
 const fechaNuevoAnio = Date.now() + 10000;
+  let mensajeMostrado = false
 function actualizarContador() {
   const ahora = Date.now();
   const diferencia = fechaNuevoAnio - ahora;
 
   if (diferencia <= 0) {
-  document.getElementById("reloj-anio").style.display = "none";
 
-  const mensaje = document.getElementById("mensaje-anio");
+  if (!mensajeMostrado) {
+    mensajeMostrado = true;
 
-  mensaje.innerHTML = `
-    <div class="mensaje-final">
-      <h2>¡Feliz Año Nuevo, mi amor! ❤️🥹</h2>
+    document.getElementById("reloj-anio").style.display = "none";
 
-      <p>
-        Que este nuevo año nos regale muchísimos momentos juntos,
-        más abrazos, besos y razones para seguir eligiéndonos cada día.
-        Que nos vaya bonito en nuestros estudios, que cumplamos nuestras
-        metas y que nunca nos falten las ganas de salir adelante y
-        apoyarnos mutuamente.
-      </p>
+    const mensaje = document.getElementById("mensaje-anio");
 
-      <p>
-        Deseo que todos tus sueños se vayan haciendo realidad,
-        porque mereces cosas maravillosas. Y ojalá este año me permita
-        seguir siendo quien te robe sonrisas, te llene de besitos
-        y te recuerde lo mucho que me encantas. 😘❤️
-      </p>
+    mensaje.innerHTML = `
+      <div class="mensaje-final">
+        <h2>¡Feliz Año Nuevo, mi amor! ❤️🥹</h2>
 
-      <h3>Por un año lleno de amor, éxitos y nuevas aventuras juntos, Te Amo. 💗</h3>
-    </div>
-  `;
+        <p>
+          Que este nuevo año nos regale muchísimos momentos juntos,
+          más abrazos, besos y razones para seguir eligiéndonos cada día.
+          Que nos vaya bonito en nuestros estudios, que cumplamos nuestras
+          metas y que nunca nos falten las ganas de salir adelante y
+          apoyarnos mutuamente.
+        </p>
 
-  mensaje.classList.add("mostrar-mensaje");
+        <p>
+          Deseo que todos tus sueños se vayan haciendo realidad, Nayely,
+          porque mereces cosas maravillosas. Y ojalá este año me permita
+          seguir siendo quien te robe sonrisas, te llene de besitos
+          y te recuerde lo mucho que me encantas. 😘❤️
+        </p>
+
+        <h3>Por un año lleno de amor, éxitos y nuevas aventuras juntos. 💗</h3>
+      </div>
+    `;
+
+  }
+
   return;
 }
 
