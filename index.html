@@ -132,8 +132,8 @@ footer{padding:20px 0 55px;color:#d8a5b8;font:12px Arial,sans-serif}
 </div>
 
 <script>
-const fechaNuevoAnio = Date.now() + 10000;
-  let mensajeMostrado = false
+const fechaNuevoAnio = new Date("2027-01-01T00:00:00-05:00").getTime();
+  let mensajeMostrado = false;
 function actualizarContador() {
   const ahora = Date.now();
   const diferencia = fechaNuevoAnio - ahora;
