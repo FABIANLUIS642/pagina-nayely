@@ -45,6 +45,98 @@ footer{padding:20px 0 55px;color:#d8a5b8;font:12px Arial,sans-serif}
   <h1>Una sorpresa para ti mi amor,<br><em>Nayely</em> ❤️</h1>
   <p class="lead">Porque hay personas que hacen que los días se sientan más bonitos… y tú eres una de ellas.</p>
   <div class="heart">♥</div>
+  <!-- CONTADOR DE AÑO NUEVO -->
+<style>
+.contador {
+  max-width: 480px;
+  margin: 25px auto;
+  padding: 22px 12px;
+  background: #351b2a;
+  border: 1px solid #9b536f;
+  border-radius: 18px;
+  text-align: center;
+  color: #ffe4ed;
+  font-family: Georgia, serif;
+}
+.contador h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+.contador p {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.reloj {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.tiempo {
+  background: #67354d;
+  border-radius: 10px;
+  padding: 12px 5px;
+  flex: 1;
+}
+.tiempo strong {
+  display: block;
+  font-size: 25px;
+}
+.tiempo small {
+  font-size: 10px;
+}
+#mensaje-anio {
+  margin-top: 18px;
+  font-size: 17px;
+}
+</style>
+
+<div class="contador">
+  <h2>Un nuevo año contigo ❤️</h2>
+  <p>Cada segundo nos acerca a un nuevo comienzo.</p>
+
+  <div class="reloj" id="reloj-anio">
+    <div class="tiempo"><strong id="dias">00</strong><small>DÍAS</small></div>
+    <div class="tiempo"><strong id="horas">00</strong><small>HORAS</small></div>
+    <div class="tiempo"><strong id="minutos">00</strong><small>MIN</small></div>
+    <div class="tiempo"><strong id="segundos">00</strong><small>SEG</small></div>
+  </div>
+
+  <div id="mensaje-anio">
+    Mi deseo es seguir creando recuerdos contigo, Nayely. 💗
+  </div>
+</div>
+
+<script>
+const fechaNuevoAnio = new Date("2027-01-01T00:00:00-05:00").getTime();
+
+function actualizarContador() {
+  const ahora = Date.now();
+  const diferencia = fechaNuevoAnio - ahora;
+
+  if (diferencia <= 0) {
+    document.getElementById("reloj-anio").style.display = "none";
+    document.getElementById("mensaje-anio").innerHTML =
+      "¡Feliz Año Nuevo, mi amor! ❤️ Que este año nos regale muchos momentos juntos. 💗";
+    return;
+  }
+
+  document.getElementById("dias").textContent =
+    Math.floor(diferencia / 86400000).toString().padStart(2, "0");
+
+  document.getElementById("horas").textContent =
+    Math.floor((diferencia % 86400000) / 3600000).toString().padStart(2, "0");
+
+  document.getElementById("minutos").textContent =
+    Math.floor((diferencia % 3600000) / 60000).toString().padStart(2, "0");
+
+  document.getElementById("segundos").textContent =
+    Math.floor((diferencia % 60000) / 1000).toString().padStart(2, "0");
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+</script>
+<!-- FIN DEL CONTADOR -->
   <a class="button" href="#recuerdos">Descubre tu sorpresa</a>
 </header>
 
